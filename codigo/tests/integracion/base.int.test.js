@@ -139,9 +139,9 @@ describe('T-00c — datos iniciales', () => {
     expect(porNombre['ARL SURA'].tipo).toBe('ARL');
   });
 
-  it('hay 10 usuarios de demostración, 2 por rol (DA-02)', async () => {
+  it('hay 2 usuarios de demostración por rol (DA-02; «consulta», DA-73)', async () => {
     const { data } = await servidor.from('usuario').select('correo, rol').like('correo', '%@sigi.test');
-    expect(data).toHaveLength(10);
+    expect(data).toHaveLength(ROLES.length * 2);
     for (const rol of ROLES) expect(data.filter((u) => u.rol === rol)).toHaveLength(2);
   });
 
