@@ -5,7 +5,7 @@
   const formato = filtros.formato === 'csv' ? 'csv' : 'html';
 %>
 <h1>Informes</h1>
-<p class="sub">Genere un informe para leer en pantalla, imprimir o guardar en PDF, o descárguelo en CSV para abrirlo en Excel. Los reportes oficiales (ausentismo al SG-SST y prolongadas por hito) están en <a href="/reportes">Reportes</a>.</p>
+<p class="sub">Genere un informe para leer en pantalla, imprimir o guardar en PDF, o descárguelo en CSV para abrirlo en Excel. Los reportes oficiales (ausentismo al SG-SST y prolongadas por hito) están en <% if (puede('generarReporte')) { %><a href="/reportes">Reportes</a><% } else { %>Reportes, que genera el auxiliar<% } %>.</p>
 
 <% if (Object.keys(errores).length > 0) { %>
   <p class="mensaje mensaje-error" role="alert">Revise los datos marcados y vuelva a generar el informe.</p>

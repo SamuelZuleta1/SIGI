@@ -28,6 +28,11 @@ export const OPERACIONES_POR_ROL = Object.freeze({
   auxiliar: Object.freeze(AUXILIAR),
   contabilidad: Object.freeze(['registrarPagosConsignados', 'anularPagoConsignado']),         // DS-11 (+ auditoría)
   cartera: Object.freeze(['registrarDecision']),                                              // DS-08
+  // DA-73: cuenta de demostración del portafolio. Solo pantallas de consulta (GET que no escriben); ninguna acción.
+  consulta: Object.freeze([
+    'consultarEstados', 'consultarAlertas', 'consultarPendientesDePago', 'consultarReporteProlongadas',
+    'consultarPagadas', 'consultarEstadisticas', 'generarInforme',
+  ]),
 });
 
 export const OPERACIONES = Object.freeze([...new Set(Object.values(OPERACIONES_POR_ROL).flat())]);
@@ -38,6 +43,7 @@ export const NOMBRES_DE_ROL = Object.freeze({
   auxiliar: 'Auxiliar de Administración de Personal',
   contabilidad: 'Contabilidad y Tesorería',
   cartera: 'Cartera y Jurídica',
+  consulta: 'Consulta (solo lectura)',
 });
 
 /** Pantalla a la que entra cada rol al iniciar sesión (no hay página de inicio aparte). */
@@ -47,6 +53,7 @@ export const PAGINA_DE_ENTRADA = Object.freeze({
   auxiliar: '/incapacidades/nueva',
   contabilidad: '/pagos-consignados',
   cartera: '/cartera',
+  consulta: '/estadisticas',
 });
 
 /** ¿Puede este rol ejecutar esta operación de la Vista? */

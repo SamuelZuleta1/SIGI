@@ -48,9 +48,11 @@ export function crearApp(dependencias) {
   // res.pagina(vista, datos): dibuja la vista dentro de layout.ejs.
   app.use((req, res, next) => {
     res.pagina = (vista, datos = {}) => {
-      res.render(vista, datos, (error, cuerpo) => {
+      const usuario = res.locals.usuario ?? null;
+      // La vista también recibe `puede` para no mostrar acciones que el rol no puede ejecutar (DA-73).
+      const puede = (operacion) => Boolean(usuario) && puedeEjecutar(usuario.rol, operacion);
+      res.render(vista, { puede, ...datos }, (error, cuerpo) => {
         if (error) return next(error);
-        const usuario = res.locals.usuario ?? null;
         res.render('layout', {
           titulo: datos.titulo ?? 'SIGI',
           cuerpo,
@@ -58,7 +60,7 @@ export function crearApp(dependencias) {
           nombreRol: usuario ? NOMBRES_DE_ROL[usuario.rol] : null,
           ruta: req.path,
           paginaEntrada: usuario ? PAGINA_DE_ENTRADA[usuario.rol] : null,
-          puede: (operacion) => Boolean(usuario) && puedeEjecutar(usuario.rol, operacion),
+          puede,
         });
       });
     };

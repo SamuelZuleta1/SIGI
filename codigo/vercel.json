@@ -3,6 +3,7 @@
   "framework": null,
   "installCommand": "npm ci --omit=dev",
   "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
+  "crons": [{ "path": "/mantener-activo", "schedule": "0 13 * * *" }],
   "functions": {
     "api/index.js": {
       "maxDuration": 30,

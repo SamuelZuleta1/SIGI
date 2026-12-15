@@ -1,4 +1,4 @@
-// Crea los 10 usuarios de demostración (DA-02): 2 por cada rol, dominio reservado @sigi.test.
+// Crea los 12 usuarios de demostración (DA-02, DA-73): 2 por cada rol, dominio reservado @sigi.test.
 // Se crean en Supabase Auth ya confirmados y se registran en la tabla `usuario` con su rol.
 // Uso: npm run db:usuarios   (se puede repetir: no duplica).
 import 'dotenv/config';

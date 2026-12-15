@@ -25,6 +25,16 @@ export function crearRutas(dependencias) {
 
   // Públicas: comprobación del servidor e inicio de sesión.
   rutas.get('/salud', (req, res) => res.json({ estado: 'ok' }));
+
+  // DA-74: cron diario de Vercel. Una lectura mínima para que Supabase (plan Free) no pause el proyecto por inactividad.
+  // Vercel envía «Authorization: Bearer $CRON_SECRET»; sin ese secreto configurado, la ruta no existe.
+  if (dependencias.control && dependencias.secretoCron) {
+    rutas.get('/mantener-activo', async (req, res) => {
+      if (req.get('authorization') !== `Bearer ${dependencias.secretoCron}`) return res.status(401).json({ estado: 'no autorizado' });
+      await dependencias.control.consultarEntidadesDeFiltro();
+      res.json({ estado: 'ok' });
+    });
+  }
   rutas.use(crearRutasSesion(dependencias));
 
   // Desde aquí, todo exige una sesión válida (HU-01).

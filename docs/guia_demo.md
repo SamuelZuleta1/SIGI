@@ -10,7 +10,7 @@ Recorrido completo de una incapacidad según el proceso general (AD-01), con los
 cd codigo
 npm install
 npm run db:estado      # todas las migraciones aplicadas en la nube
-npm run db:usuarios    # los 10 usuarios @sigi.test (no duplica)
+npm run db:usuarios    # los 12 usuarios @sigi.test (no duplica)
 npm run test:int -- tests/integracion/recorrido-completo.int.test.js   # ensayo general (~30 s)
 npm run dev            # http://localhost:3000
 ```

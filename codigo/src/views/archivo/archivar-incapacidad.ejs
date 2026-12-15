@@ -92,6 +92,7 @@
           <div class="paso">
             <p class="titulo"><b>Entregar los documentos físicos</b></p>
             <p class="tenue">Lleve la carpeta a Gestión Documental y registre el envío. Con eso la incapacidad queda cerrada; no se puede deshacer.</p>
+            <% if (puede('registrarEnvioArchivo')) { %>
             <form class="radicar" method="post" action="/incapacidades/<%= a.idIncapacidad %>/archivo/envio" novalidate data-un-envio>
               <div>
                 <label class="casilla">
@@ -102,6 +103,7 @@
               </div>
               <div class="acciones"><button class="boton" data-enviando="Registrando…">Registrar el envío</button></div>
             </form>
+            <% } else { %><p class="tenue">Lo registra el auxiliar.</p><% } %>
           </div>
         </li>
         <% } %>
@@ -112,7 +114,7 @@
             <p class="titulo"><b>El pago no está identificado y conciliado</b></p>
             <p class="tenue">
               <%= a.pagosSinConciliar === 1 ? 'Un pago está' : `${a.pagosSinConciliar} pagos están` %> sin conciliar. Concílielo con los pagos
-              consignados de <%= a.entidad %> en <a href="/conciliacion">Conciliación</a>; después podrá archivarla.
+              consignados de <%= a.entidad %> en <% if (puede('identificarPagos')) { %><a href="/conciliacion">Conciliación</a><% } else { %>Conciliación<% } %>; después podrá archivarla.
             </p>
           </div>
         </li>
@@ -126,9 +128,11 @@
               <li>Los demás documentos se conservan.</li>
               <li>Gestión Documental recibe un correo con los datos de la incapacidad, sin adjuntos.</li>
             </ul>
+            <% if (puede('archivarIncapacidad')) { %>
             <form class="radicar" method="post" action="/incapacidades/<%= a.idIncapacidad %>/archivo" novalidate data-un-envio>
               <div class="acciones"><button class="boton" data-enviando="Archivando…">Archivar la incapacidad</button></div>
             </form>
+            <% } else { %><p class="tenue">Lo archiva el auxiliar.</p><% } %>
           </div>
         </li>
       <% } %>

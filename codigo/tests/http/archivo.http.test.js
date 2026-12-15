@@ -57,6 +57,18 @@ describe('HU-29.CA1 — lista de pagadas (GET /archivo)', () => {
     expect(enviados).toHaveLength(0);
   });
 
+  it('DA-73 — el rol consulta ve el detalle sin el formulario de archivar y no puede archivar', async () => {
+    const id = await pagada();
+    const agente = await agenteCon(request, app, 'consulta');
+    expect((await agente.get('/archivo')).text).toContain(`href="/incapacidades/${id}/archivo"`);
+    const detalle = await agente.get(`/incapacidades/${id}/archivo`);
+    expect(detalle.status).toBe(200);
+    expect(detalle.text).not.toContain(`action="/incapacidades/${id}/archivo"`);
+    expect(detalle.text).toContain('Lo archiva el auxiliar.');
+    expect((await archivar(agente, id)).status).toBe(403);
+    expect(enviados).toHaveLength(0);
+  });
+
   it('una incapacidad que no existe o no está pagada: 404', async () => {
     await pagada();
     baseDeDatos.incapacidades[0].estado = 'cobrada';

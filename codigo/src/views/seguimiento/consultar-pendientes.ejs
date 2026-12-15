@@ -50,7 +50,7 @@
         <tbody>
           <% for (const p of pendientes) { const [clase, texto] = situacion(p); %>
           <tr>
-            <td><a href="/incapacidades/<%= p.idIncapacidad %>/seguimiento" aria-label="Abrir el seguimiento de la incapacidad <%= p.idIncapacidad %>"><%= p.idIncapacidad %></a></td>
+            <td><% if (puede('registrarSeguimiento')) { %><a href="/incapacidades/<%= p.idIncapacidad %>/seguimiento" aria-label="Abrir el seguimiento de la incapacidad <%= p.idIncapacidad %>"><%= p.idIncapacidad %></a><% } else { %><%= p.idIncapacidad %><% } %></td>
             <td><%= p.colaborador %><small><%= nombresTipo[p.tipo] ?? p.tipo %></small></td>
             <td><%= p.entidad %></td>
             <td class="fecha"><%= fechaBreve(p.fechaPrometida) %><small>Cobrada el <%= fechaBreve(p.fechaCobrada) %> · <%= dias(p.tiempoPago) %></small></td>

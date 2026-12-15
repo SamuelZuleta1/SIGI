@@ -94,7 +94,18 @@ describe('HU-11 — consultar estados (rutas)', () => {
     expect(baseDeDatos.incapacidades).toEqual(antes);
   });
 
-  it.each(ROLES.filter((r) => r !== 'auxiliar'))('DA-02 — el rol %s no consulta estados: 403 y sin enlace en el menú', async (rol) => {
+  it('DA-73 — el rol consulta ve los estados y el enlace del menú, pero no las acciones del auxiliar', async () => {
+    const agente = await agenteCon(request, app, 'consulta');
+    const pagina = await agente.get('/estados');
+    expect(pagina.status).toBe(200);
+    const menu = pagina.text;
+    expect(menu).toContain('href="/estados"');
+    expect(menu).not.toContain('href="/verificacion"');
+    expect(menu).not.toContain('/radicacion"'); // el número de la incapacidad no enlaza a una pantalla prohibida
+    expect((await agente.get('/verificacion')).status).toBe(403);
+  });
+
+  it.each(ROLES.filter((r) => r !== 'auxiliar' && r !== 'consulta'))('DA-02 — el rol %s no consulta estados: 403 y sin enlace en el menú', async (rol) => {
     const agente = await agenteCon(request, app, rol);
     expect((await agente.get('/estados')).status).toBe(403);
     expect((await agente.get('/').redirects(1)).text).not.toContain('href="/estados"');

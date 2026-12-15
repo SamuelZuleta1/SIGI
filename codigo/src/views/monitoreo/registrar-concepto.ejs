@@ -100,6 +100,7 @@
             <span class="punto actual"><svg viewBox="0 0 24 24" aria-hidden="true"><%- ICONOS.espera %></svg></span>
             <div class="paso">
               <p class="titulo"><b>Concepto de la entidad</b></p>
+              <% if (puede('registrarConcepto')) { %>
               <form class="radicar" method="post" action="/incapacidades/<%= incapacidad.idIncapacidad %>/concepto" novalidate data-un-envio>
                 <div class="campo <%= errores.concepto ? 'invalido' : '' %>">
                   <label for="concepto">Concepto de rehabilitación</label>
@@ -109,7 +110,8 @@
                 </div>
                 <div class="acciones"><button class="boton" data-enviando="Registrando…">Registrar el concepto</button></div>
               </form>
-              <% if (prolongada.puedeRegistrarFalta) { %>
+              <% } else { %><p class="tenue">Aún no se ha registrado. Lo registra el auxiliar.</p><% } %>
+              <% if (prolongada.puedeRegistrarFalta && puede('registrarFaltaConcepto')) { %>
                 <details class="otro-pago">
                   <summary>La entidad aún no lo emite</summary>
                   <p class="tenue">Deje constancia y avise al colaborador, que debe solicitarlo a su EPS.</p>
@@ -152,9 +154,11 @@
           <div class="paso">
             <p class="titulo"><b>La incapacidad supera los 180 días</b></p>
             <p class="tenue">Registre la suspensión del pago de la empresa; se avisa por correo al colaborador.</p>
+            <% if (puede('registrarSuspensionPago')) { %>
             <form class="radicar" method="post" action="/incapacidades/<%= incapacidad.idIncapacidad %>/suspension-pago" novalidate data-un-envio>
               <div class="acciones"><button class="boton" data-enviando="Registrando…">Registrar la suspensión del pago</button></div>
             </form>
+            <% } else { %><p class="tenue">Lo registra el auxiliar.</p><% } %>
           </div>
         </li>
       <% } %>
