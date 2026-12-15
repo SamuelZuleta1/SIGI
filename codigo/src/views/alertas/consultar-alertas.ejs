@@ -69,7 +69,7 @@
         <% for (const a of lista) { const [texto, detalle] = situacion(a); %>
         <tr>
           <td class="plazo-tipo"><%= nombresPlazo[a.tipo] %><small><%= regla(a) %></small></td>
-          <td><a href="<%= enlaceAlerta(a) %>" aria-label="Abrir la incapacidad <%= a.idIncapacidad %>"><%= a.idIncapacidad %></a></td>
+          <td><% if (puede('verificarDocumentacion') && puede('prepararRadicacion')) { %><a href="<%= enlaceAlerta(a) %>" aria-label="Abrir la incapacidad <%= a.idIncapacidad %>"><%= a.idIncapacidad %></a><% } else { %><%= a.idIncapacidad %><% } %></td>
           <td><%= a.colaborador %></td>
           <td><%= a.entidad %></td>
           <td class="fecha"><%= fechaBreve(a.fechaLimite) %></td>

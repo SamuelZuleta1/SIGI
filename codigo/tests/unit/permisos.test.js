@@ -23,6 +23,12 @@ const SOLO_AUXILIAR = [
   'consultarEstadisticas', 'generarInforme', // estadísticas e informes: de consulta, como los reportes
 ];
 for (const operacion of SOLO_AUXILIAR) ESPERADO[operacion] = ['auxiliar'];
+// DA-73: el rol «consulta» (demostración del portafolio) solo tiene las operaciones de consulta, ninguna escritura.
+const CONSULTA = [
+  'consultarEstados', 'consultarAlertas', 'consultarPendientesDePago', 'consultarReporteProlongadas',
+  'consultarPagadas', 'consultarEstadisticas', 'generarInforme',
+];
+for (const operacion of CONSULTA) ESPERADO[operacion] = ['auxiliar', 'consulta'];
 
 describe('HU-02 / DA-02 — permisos por rol', () => {
   it('la tabla cubre las 31 operaciones de la Vista más «ver documento» (DA-06) y las 2 anulaciones de la auditoría y las 2 de estadísticas e informes', () => {
@@ -30,7 +36,7 @@ describe('HU-02 / DA-02 — permisos por rol', () => {
     expect(OPERACIONES).toHaveLength(36);
   });
 
-  it('los roles de la tabla son los 5 roles con pantalla', () => {
+  it('los roles de la tabla son los 6 roles con pantalla', () => {
     expect(Object.keys(OPERACIONES_POR_ROL).sort()).toEqual([...ROLES].sort());
   });
 

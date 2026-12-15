@@ -21,7 +21,7 @@ npm install
 cp .env.example .env        # URL y claves del proyecto (panel → Project Settings → API)
 supabase link --project-ref <ref-del-proyecto>   # una sola vez por equipo
 npm run db:migrar           # aplica las migraciones pendientes a la nube
-npm run db:usuarios         # 10 usuarios de demostración @sigi.test (no duplica)
+npm run db:usuarios         # 12 usuarios de demostración @sigi.test (no duplica)
 npm run dev                 # http://localhost:3000
 ```
 

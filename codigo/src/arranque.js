@@ -11,5 +11,5 @@ export async function crearAppDeProduccion() {
   const { configurarAccesoRapido } = await import('./config/acceso-rapido.js');
   const correo = crearServicioCorreo({ transporte: crearTransporte(), remitente: remitente(), destinatarios: destinatariosPorArea() });
   const control = crearControlIncapacidades({ baseDeDatos: crearBaseDeDatos(), correo });
-  return crearApp({ sesion: crearServicioSesion(), control, accesoRapido: configurarAccesoRapido() });
+  return crearApp({ sesion: crearServicioSesion(), control, accesoRapido: configurarAccesoRapido(), secretoCron: process.env.CRON_SECRET });
 }

@@ -94,7 +94,7 @@
         <tbody>
           <% for (const i of incapacidades) { const estado = i.estado ?? 'registrada'; %>
           <tr>
-            <td><a href="/incapacidades/<%= i.idIncapacidad %>/radicacion" aria-label="Abrir la incapacidad <%= i.idIncapacidad %>"><%= i.idIncapacidad %></a></td>
+            <td><% if (puede('prepararRadicacion')) { %><a href="/incapacidades/<%= i.idIncapacidad %>/radicacion" aria-label="Abrir la incapacidad <%= i.idIncapacidad %>"><%= i.idIncapacidad %></a><% } else { %><%= i.idIncapacidad %><% } %></td>
             <td><%= i.colaborador %></td>
             <td><%= nombresTipo[i.tipo] ?? i.tipo %></td>
             <td><%= i.entidad %></td>
